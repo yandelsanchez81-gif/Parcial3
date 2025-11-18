@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos Panamá - Venta de Boletos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Eventos Panamá</h1>
+                <p>Venta de Boletos - Concierto Estadio Roberto Durán</p>
+                <button id="themeToggle" class="theme-toggle">🌙 Modo Oscuro</button>
+            </div>
+        </header>
+
+        <nav class="navigation">
+            <button class="nav-btn active" data-screen="register">Registrar Venta</button>
+            <button class="nav-btn" data-screen="sales">Ver Ventas</button>
+            <button class="nav-btn" data-screen="summary">Resumen General</button>
+        </nav>
+
+        <!-- Pantalla de Registro de Venta -->
+        <div id="register-screen" class="screen active">
+            <section class="form-section">
+                <h2 class="section-title">Registro de Venta Individual</h2>
+                <form id="ticketForm">
+                    <div class="form-group">
+                        <h3>Categorías de Boletos</h3>
+                        
+                        <div class="ticket-category">
+                            <div class="category-header">
+                                <label for="vipTickets">Puestos VIP</label>
+                                <span class="ticket-price">$50.00 c/u</span>
+                            </div>
+                            <input type="number" id="vipTickets" min="0" value="0" onkeydown="return preventInvalidInput(event)">
+                            <div class="category-total">
+                                <span>Subtotal: </span>
+                                <span id="vipSubtotal">$0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="ticket-category">
+                            <div class="category-header">
+                                <label for="butacasTickets">Puestos Butacas</label>
+                                <span class="ticket-price">$30.00 c/u</span>
+                            </div>
+                            <input type="number" id="butacasTickets" min="0" value="0" onkeydown="return preventInvalidInput(event)">
+                            <div class="category-total">
+                                <span>Subtotal: </span>
+                                <span id="butacasSubtotal">$0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="ticket-category">
+                            <div class="category-header">
+                                <label for="generalTickets">Puestos Generales</label>
+                                <span class="ticket-price">$15.00 c/u</span>
+                            </div>
+                            <input type="number" id="generalTickets" min="0" value="0" onkeydown="return preventInvalidInput(event)">
+                            <div class="category-total">
+                                <span>Subtotal: </span>
+                                <span id="generalSubtotal">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sale-total">
+                        <h3>Total de la Venta: <span id="saleTotalAmount">$0.00</span></h3>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Registrar Venta</button>
+                        <button type="reset" class="btn btn-secondary">Limpiar Formulario</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <!-- Pantalla de Lista de Ventas -->
+        <div id="sales-screen" class="screen">
+            <section class="sales-section">
+                <div class="section-header">
+                    <h2 class="section-title">Ventas Registradas</h2>
+                    <div class="sales-actions">
+                        <button id="clearSales" class="btn btn-danger">Limpiar Todo</button>
+                        <button class="btn btn-secondary" onclick="switchScreen('summary')">Ver Resumen</button>
+                    </div>
+                </div>
+
+                <div id="salesList" class="sales-list">
+                    <div class="empty-message">
+                        No hay ventas registradas aún
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Pantalla de Resumen General -->
+        <div id="summary-screen" class="screen">
+            <section class="summary-section">
+                <div class="section-header">
+                    <h2 class="section-title">Resumen General de Ventas</h2>
+                    <button class="btn btn-secondary" onclick="switchScreen('sales')">Ver Lista de Ventas</button>
+                </div>
+                
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <h3>Puestos VIP</h3>
+                        <div class="summary-content">
+                            <div class="summary-item">
+                                <span>Cantidad:</span>
+                                <span id="vipTotal">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Total:</span>
+                                <span id="vipAmount">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3>Puestos Butacas</h3>
+                        <div class="summary-content">
+                            <div class="summary-item">
+                                <span>Cantidad:</span>
+                                <span id="butacasTotal">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Total:</span>
+                                <span id="butacasAmount">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3>Puestos Generales</h3>
+                        <div class="summary-content">
+                            <div class="summary-item">
+                                <span>Cantidad:</span>
+                                <span id="generalTotal">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Total:</span>
+                                <span id="generalAmount">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grand-total">
+                    <h2>TOTAL GENERAL</h2>
+                    <div class="total-content">
+                        <div class="total-item">
+                            <span>Total Boletos:</span>
+                            <span id="totalTickets">0</span>
+                        </div>
+                        <div class="total-item">
+                            <span>Total Ventas:</span>
+                            <span id="totalRevenue">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Universidad Tecnológica de Panamá - Desarrollo de Software V (8400) - 2025</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

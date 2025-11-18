@@ -62,9 +62,10 @@ body {
     transition: var(--transition);
     min-height: 100vh;
     position: relative;
+    overflow-x: hidden;
 }
 
-/* Fondo Snorlax para modo claro */
+/* Fondo Snorlax para modo claro - COBERTURA COMPLETA */
 body::before {
     content: "";
     position: fixed;
@@ -72,24 +73,27 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url(Snorlax.png);
-    background-size: 300px;
-    background-position: right 50px bottom 50px;
+    background-image: url('Assets/snorlax.jpg');
+    background-size: cover;
+    background-position: center;
     background-repeat: no-repeat;
-    opacity: 0.15;
+    background-attachment: fixed;
+    opacity: 0.25;
     z-index: -1;
     pointer-events: none;
+    filter: brightness(1.1) saturate(0.8);
 }
 
-/* Fondo Gengar para modo oscuro */
+/* Fondo Gengar para modo oscuro - COBERTURA COMPLETA */
 [data-theme="dark"] body::before {
-    background-image: url(Gengar.png);
-    background-size: 280px;
-    background-position: left 50px bottom 50px;
-    opacity: 0.2;
+    background-image: url('Assets/Gengar.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    filter: brightness(0.9) saturate(1.2);
 }
 
-/* Efectos de partículas adicionales */
+/* Overlay para mejorar legibilidad */
 body::after {
     content: "";
     position: fixed;
@@ -97,17 +101,27 @@ body::after {
     left: 0;
     width: 100%;
     height: 100%;
-    background: 
-        radial-gradient(circle at 20% 80%, rgba(107, 140, 188, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(74, 111, 165, 0.1) 0%, transparent 50%);
+    background: linear-gradient(
+        45deg,
+        var(--bg-color) 0%,
+        transparent 30%,
+        transparent 70%,
+        var(--bg-color) 100%
+    );
+    opacity: 0.7;
     z-index: -1;
     pointer-events: none;
 }
 
 [data-theme="dark"] body::after {
-    background: 
-        radial-gradient(circle at 20% 80%, rgba(141, 107, 148, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(112, 88, 152, 0.15) 0%, transparent 50%);
+    background: linear-gradient(
+        45deg,
+        var(--bg-color) 0%,
+        transparent 20%,
+        transparent 80%,
+        var(--bg-color) 100%
+    );
+    opacity: 0.8;
 }
 
 .container {
@@ -118,9 +132,12 @@ body::after {
     z-index: 1;
 }
 
-/* Header con temática Pokémon mejorada */
+/* Header con overlay para mejor contraste */
 header {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, 
+        rgba(74, 111, 165, 0.9), 
+        rgba(107, 140, 188, 0.9)
+    );
     color: white;
     padding: 30px 0;
     text-align: center;
@@ -132,6 +149,13 @@ header {
     overflow: hidden;
     border: 3px solid var(--border-color);
     backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] header {
+    background: linear-gradient(135deg, 
+        rgba(112, 88, 152, 0.9), 
+        rgba(141, 107, 148, 0.9)
+    );
 }
 
 /* Efecto de partículas en el header */
@@ -152,8 +176,8 @@ header::before {
     position: absolute;
     top: 10px;
     right: 20px;
-    background: rgba(255, 255, 255, 0.2);
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.4);
     color: white;
     padding: 8px 15px;
     border-radius: 20px;
@@ -166,24 +190,28 @@ header::before {
 }
 
 .theme-toggle:hover {
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.4);
     transform: translateY(-2px) scale(1.05);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-/* Navegación estilo Pokémon */
+/* Navegación con mejor contraste */
 .navigation {
     display: flex;
     gap: 10px;
     margin-bottom: 30px;
-    background: var(--card-bg);
+    background: rgba(255, 255, 255, 0.9);
     padding: 15px;
     border-radius: 12px;
     box-shadow: var(--shadow);
     border: 2px solid var(--border-color);
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(10px);
     position: relative;
     z-index: 1;
+}
+
+[data-theme="dark"] .navigation {
+    background: rgba(73, 57, 99, 0.9);
 }
 
 .nav-btn {
@@ -239,28 +267,47 @@ header::before {
     display: block;
 }
 
-/* Formulario de Registro */
-.form-section {
-    background: var(--card-bg);
+/* Secciones con mejor contraste */
+.form-section, .sales-section, .summary-section {
+    background: rgba(255, 255, 255, 0.92);
     padding: 30px;
     border-radius: 15px;
     box-shadow: var(--shadow);
     border: 2px solid var(--border-color);
     position: relative;
     overflow: hidden;
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(15px);
 }
 
-.form-section::after {
+[data-theme="dark"] .form-section,
+[data-theme="dark"] .sales-section,
+[data-theme="dark"] .summary-section {
+    background: rgba(73, 57, 99, 0.92);
+}
+
+/* Efecto de brillo en las secciones */
+.form-section::before, 
+.sales-section::before, 
+.summary-section::before {
     content: "";
     position: absolute;
-    bottom: -50px;
-    right: -50px;
-    width: 150px;
-    height: 150px;
-    background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
-    opacity: 0.1;
-    border-radius: 50%;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    transition: left 0.6s ease;
+}
+
+.form-section:hover::before,
+.sales-section:hover::before,
+.summary-section:hover::before {
+    left: 100%;
 }
 
 .section-title {
@@ -296,7 +343,7 @@ label {
     font-size: 1.1rem;
 }
 
-/* Categorías de boletos estilo Pokémon */
+/* Categorías de boletos con mejor contraste */
 .ticket-category {
     background: linear-gradient(135deg, var(--light-color), var(--card-bg));
     padding: 20px;
@@ -306,7 +353,7 @@ label {
     border: 2px solid var(--border-color);
     position: relative;
     overflow: hidden;
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(5px);
 }
 
 .ticket-category::before {
@@ -321,7 +368,7 @@ label {
 
 .ticket-category:hover {
     transform: translateY(-5px) scale(1.02);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
 .category-header {
@@ -351,7 +398,7 @@ label {
     font-size: 1.1rem;
 }
 
-/* Inputs estilo Pokémon */
+/* Inputs con mejor contraste */
 input, select {
     width: 100%;
     padding: 12px 15px;
@@ -359,27 +406,41 @@ input, select {
     border-radius: 8px;
     font-size: 1rem;
     transition: var(--transition);
-    background-color: var(--input-bg);
+    background-color: rgba(255, 255, 255, 0.9);
     color: var(--text-color);
     font-weight: 500;
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(5px);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select {
+    background-color: rgba(112, 88, 152, 0.9);
 }
 
 input:focus, select:focus {
     outline: none;
     border-color: var(--secondary-color);
-    box-shadow: 0 0 0 3px rgba(107, 140, 188, 0.2);
+    box-shadow: 0 0 0 3px rgba(107, 140, 188, 0.3);
     transform: scale(1.02);
+    background-color: white;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] select:focus {
+    background-color: rgba(141, 107, 148, 0.9);
 }
 
 input.invalid {
     border-color: var(--accent-color);
-    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.3);
 }
 
 /* Total de venta */
 .sale-total {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, 
+        rgba(74, 111, 165, 0.9), 
+        rgba(107, 140, 188, 0.9)
+    );
     color: white;
     padding: 25px;
     border-radius: 12px;
@@ -388,7 +449,14 @@ input.invalid {
     border: 2px solid var(--border-color);
     position: relative;
     overflow: hidden;
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .sale-total {
+    background: linear-gradient(135deg, 
+        rgba(112, 88, 152, 0.9), 
+        rgba(141, 107, 148, 0.9)
+    );
 }
 
 .sale-total::before {
@@ -415,7 +483,7 @@ input.invalid {
     text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
 }
 
-/* Botones estilo Pokémon */
+/* Botones */
 .btn {
     display: inline-block;
     color: white;
@@ -431,7 +499,7 @@ input.invalid {
     overflow: hidden;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(5px);
 }
 
 .btn::before {
@@ -451,7 +519,7 @@ input.invalid {
 
 .btn:hover {
     transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
 .btn-primary {
@@ -491,15 +559,6 @@ input.invalid {
 }
 
 /* Lista de Ventas */
-.sales-section {
-    background: var(--card-bg);
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: var(--shadow);
-    border: 2px solid var(--border-color);
-    backdrop-filter: blur(5px);
-}
-
 .section-header {
     display: flex;
     justify-content: space-between;
@@ -529,12 +588,12 @@ input.invalid {
     position: relative;
     overflow: hidden;
     transition: var(--transition);
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(5px);
 }
 
 .sale-item:hover {
     transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
 }
 
 .sale-item::before {
@@ -600,15 +659,6 @@ input.invalid {
 }
 
 /* Resumen General */
-.summary-section {
-    background: var(--card-bg);
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: var(--shadow);
-    border: 2px solid var(--border-color);
-    backdrop-filter: blur(5px);
-}
-
 .summary-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -625,12 +675,12 @@ input.invalid {
     position: relative;
     overflow: hidden;
     transition: var(--transition);
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(5px);
 }
 
 .summary-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
 .summary-card::before {
@@ -671,7 +721,10 @@ input.invalid {
 
 /* Total general */
 .grand-total {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, 
+        rgba(74, 111, 165, 0.9), 
+        rgba(107, 140, 188, 0.9)
+    );
     color: white;
     padding: 30px;
     border-radius: 15px;
@@ -679,7 +732,14 @@ input.invalid {
     border: 2px solid var(--border-color);
     position: relative;
     overflow: hidden;
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .grand-total {
+    background: linear-gradient(135deg, 
+        rgba(112, 88, 152, 0.9), 
+        rgba(141, 107, 148, 0.9)
+    );
 }
 
 .grand-total::before {
@@ -736,7 +796,7 @@ input.invalid {
     background: var(--light-color);
     border-radius: 10px;
     border: 2px dashed var(--border-color);
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(5px);
 }
 
 footer {
@@ -748,7 +808,12 @@ footer {
     margin-top: 30px;
     position: relative;
     z-index: 1;
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(5px);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="dark"] footer {
+    background: rgba(73, 57, 99, 0.8);
 }
 
 /* Animaciones mejoradas */
@@ -840,16 +905,16 @@ footer {
         font-size: 1rem;
     }
     
-    /* Ajustar tamaño de imágenes de fondo en móviles */
+    /* Ajustar opacidad de fondos en móviles */
     body::before {
-        background-size: 200px;
-        background-position: right 20px bottom 20px;
-        opacity: 0.1;
+        opacity: 0.2;
     }
     
     [data-theme="dark"] body::before {
-        background-size: 180px;
-        background-position: left 20px bottom 20px;
-        opacity: 0.15;
+        opacity: 0.25;
+    }
+    
+    body::after {
+        opacity: 0.8;
     }
 }
